@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>BriefReady — Round 1: The Plan</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 16mm 16mm 16mm;
+    @bottom-left { content: "BriefReady · Round 1 · The Plan"; font: 8pt "Avenir Next", sans-serif; color: #7a8596; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Avenir Next", sans-serif; color: #7a8596; }
+  }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root {
+    --ink: #17202e;
+    --muted: #5a6577;
+    --rule: #d9dee6;
+    --navy: #1d3557;
+    --accent: #c8553d;
+    --ok: #2a7a4b;   --ok-bg: #e6f3eb;
+    --warn: #9a6a00; --warn-bg: #fbf1d9;
+    --miss: #a33b2a; --miss-bg: #f9e4df;
+    --panel: #f4f6f9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font: 9.5pt/1.47 Charter, "Iowan Old Style", Georgia, serif; background: #fff; }
+  h1, h2, h3, h4, .sans, th, .tag, .kicker, figcaption, .label { font-family: "Avenir Next", "Helvetica Neue", sans-serif; }
+  h2 { font-size: 17pt; font-weight: 600; color: var(--navy); margin: 0 0 4mm; letter-spacing: -0.01em; break-after: avoid; }
+  h2 .num { color: var(--accent); margin-right: 3mm; font-weight: 700; }
+  h3 { font-size: 11pt; font-weight: 600; color: var(--navy); margin: 4.5mm 0 1.8mm; break-after: avoid; }
+  h4 { font-size: 9.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 4mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  section { break-before: page; }
+  section.flow { break-before: auto; margin-top: 9mm; }
+  .lead { font-size: 11.2pt; color: #2b3647; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.6pt; }
+  code, .mono { font-family: "SF Mono", Menlo, monospace; font-size: 8.4pt; }
+  sup.ref { font-family: "Avenir Next", sans-serif; font-size: 6.8pt; color: var(--accent); font-weight: 600; }
+
+  /* Cover */
+  .cover { height: 297mm; width: 210mm; position: relative; background: var(--navy); color: #fff; padding: 30mm 22mm 22mm; overflow: hidden; }
+  .cover .band { position: absolute; right: -40mm; top: -30mm; width: 150mm; height: 150mm; border-radius: 50%; border: 18mm solid rgba(255,255,255,.05); }
+  .cover .band2 { position: absolute; right: 18mm; top: 60mm; width: 52mm; height: 52mm; border-radius: 50%; background: var(--accent); opacity: .92; }
+  .cover .kicker { font-size: 9pt; letter-spacing: .22em; text-transform: uppercase; color: #c9d3e3; }
+  .cover h1 { font-size: 46pt; line-height: 1; margin: 10mm 0 5mm; font-weight: 700; letter-spacing: -0.02em; }
+  .cover .sub { font-size: 15pt; line-height: 1.35; max-width: 125mm; color: #e7ecf4; font-family: Charter, serif; font-style: italic; }
+  .cover .motto { position: absolute; left: 22mm; right: 22mm; bottom: 62mm; border-top: 1px solid rgba(255,255,255,.25); padding-top: 6mm; display: flex; gap: 10mm; }
+  .cover .motto div { flex: 1; }
+  .cover .motto .label { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: #9fb0c9; margin-bottom: 1.5mm; }
+  .cover .motto .val { font-size: 10.5pt; color: #fff; line-height: 1.4; }
+  .cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 22mm; font-family: "Avenir Next", sans-serif; font-size: 9pt; color: #c9d3e3; display: flex; justify-content: space-between; }
+
+  /* Components */
+  .callout { border-left: 3px solid var(--accent); background: var(--panel); padding: 3.5mm 5mm; margin: 4mm 0; break-inside: avoid; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .label { font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; display: block; margin-bottom: 1mm; }
+  .pull { font-size: 13pt; line-height: 1.4; color: var(--navy); font-style: italic; margin: 5mm 0; padding: 0 0 0 6mm; border-left: 3px solid var(--navy); }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.5pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { background: var(--navy); color: #fff; text-align: left; font-weight: 600; padding: 2mm 2.6mm; font-size: 8.2pt; letter-spacing: .02em; }
+  td { padding: 1.5mm 2.4mm; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  td.c, th.c { text-align: center; }
+  .tag { display: inline-block; font-size: 7.2pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .5mm 2mm; border-radius: 2mm; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-bg); }
+  .tag.warn { color: var(--warn); background: var(--warn-bg); }
+  .tag.miss { color: var(--miss); background: var(--miss-bg); }
+  .tag.p1 { color: #fff; background: var(--accent); }
+  .tag.p2 { color: var(--navy); background: #dde5f0; }
+  .quote { font-style: italic; color: #33415a; }
+  mark.v { background: var(--warn-bg); color: var(--warn); padding: 0 .6mm; border-radius: 1mm; font-style: normal; }
+  mark.c { background: var(--ok-bg); color: var(--ok); padding: 0 .6mm; border-radius: 1mm; font-style: normal; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--rule); border-radius: 2mm; padding: 3.5mm 4mm; break-inside: avoid; background: #fff; }
+  .card h4 { margin-top: 0; color: var(--navy); }
+  .card p { text-align: left; font-size: 8.7pt; margin-bottom: 1.5mm; }
+  .card ul { font-size: 8.7pt; margin-bottom: 0; }
+
+  .rubric td:first-child { width: 34%; font-family: "Avenir Next", sans-serif; font-weight: 600; }
+  .rubric td:nth-child(2) { width: 9%; text-align: center; }
+
+  /* Pipeline diagram */
+  .flow-diagram { display: flex; align-items: stretch; gap: 0; margin: 4mm 0 2mm; break-inside: avoid; }
+  .step { flex: 1; background: var(--panel); border-top: 3px solid var(--navy); padding: 3mm 2.6mm; font-family: "Avenir Next", sans-serif; font-size: 8pt; line-height: 1.35; position: relative; }
+  .step b { display: block; font-size: 8.6pt; color: var(--navy); margin-bottom: 1mm; }
+  .step .n { position: absolute; top: -3.2mm; left: 2.4mm; background: var(--accent); color: #fff; font-weight: 700; font-size: 7pt; border-radius: 50%; width: 4.6mm; height: 4.6mm; text-align: center; line-height: 4.6mm; }
+  .arrow { width: 4mm; display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 700; font-family: "Avenir Next", sans-serif; }
+  figcaption { font-size: 8pt; color: var(--muted); margin: 1mm 0 4mm; }
+
+  .arch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin: 4mm 0 2mm; break-inside: avoid; }
+  .tier { border: 1px solid var(--rule); border-radius: 2mm; overflow: hidden; }
+  .tier .hd { background: var(--navy); color: #fff; font-family: "Avenir Next", sans-serif; font-size: 8.4pt; font-weight: 600; padding: 2mm 3mm; }
+  .tier .hd.alt { background: var(--accent); }
+  .tier .hd.grey { background: #55627a; }
+  .tier ul { list-style: none; padding: 2.5mm 3mm; margin: 0; font-family: "Avenir Next", sans-serif; font-size: 8pt; }
+  .tier li { padding: 1.2mm 0; border-bottom: 1px dashed var(--rule); margin: 0; }
+  .tier li:last-child { border-bottom: 0; }
+
+  .mock { border: 1px solid var(--rule); border-radius: 2mm; overflow: hidden; font-family: "Avenir Next", sans-serif; font-size: 7.6pt; break-inside: avoid; margin: 3mm 0; }
+  .mock .bar { background: #e9edf2; padding: 1.6mm 3mm; color: var(--muted); font-size: 7.4pt; display: flex; gap: 1.5mm; align-items: center; }
+  .mock .bar i { width: 2mm; height: 2mm; border-radius: 50%; background: #c3cad5; display: inline-block; }
+  .mock .body { display: grid; grid-template-columns: 1fr 1.25fr; }
+  .mock .pane { padding: 3mm; }
+  .mock .pane + .pane { border-left: 1px solid var(--rule); background: #fcfcfd; }
+  .mock .pane .t { font-weight: 700; color: var(--navy); font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2mm; }
+  .mock .src { font-family: Charter, serif; font-size: 8.6pt; line-height: 1.6; color: #2b3647; }
+  .mock .row { display: flex; gap: 2mm; align-items: baseline; padding: 1.2mm 0; border-bottom: 1px solid #eef1f5; }
+  .mock .row span:last-child { color: #2b3647; }
+  .mock .tabs { display: flex; gap: 3mm; margin-bottom: 2mm; border-bottom: 1px solid var(--rule); }
+  .mock .tabs span { padding-bottom: 1mm; color: var(--muted); }
+  .mock .tabs span.on { color: var(--navy); border-bottom: 2px solid var(--accent); font-weight: 600; }
+
+  .refs li { font-size: 8.6pt; margin-bottom: 1.6mm; text-align: left; }
+  .toc { columns: 2; column-gap: 10mm; font-family: "Avenir Next", sans-serif; font-size: 9.6pt; list-style: none; padding: 0; }
+  .toc li { break-inside: avoid; padding: 1.4mm 0; border-bottom: 1px solid var(--rule); }
+  .toc li b { color: var(--accent); margin-right: 2.5mm; }
+  .placeholder { background: #fff4c2; padding: 0 1mm; border-radius: 1mm; font-family: "Avenir Next", sans-serif; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="band"></div><div class="band2"></div>
+  <div class="kicker">HackTheFuture · Round 1 Submission · The Plan</div>
+  <h1>BriefReady</h1>
+  <div class="sub">Turning an ambiguous project request into a brief that is honest about what is known, what is vague, and what has not yet been decided.</div>
+
+  <div class="motto">
+    <div><div class="label">Core principle</div><div class="val">Quote or Query: every requirement is either anchored to the client's own words or converted into a question.</div></div>
+    <div><div class="label">What we guarantee</div><div class="val">No assumption is ever presented as a confirmed fact, and a verifier checks this in code.</div></div>
+    <div><div class="label">Who it serves</div><div class="val">Freelancers, studios and small teams who receive requests by chat or email.</div></div>
+  </div>
+
+  <div class="meta">
+    <span>Team: <span class="placeholder" style="color:#17202e">[Team name]</span></span>
+    <span>Submitted December 2026</span>
+  </div>
+</div>
+
+<!-- ============ 0. SUMMARY ============ -->
+<section style="break-before:auto">
+  <h2>Executive Summary</h2>
+  <p class="lead">Most failed client projects do not fail during the build. They fail in the first message, when a request such as <span class="quote">“build a modern website quickly”</span> is accepted before anyone has decided what <em>modern</em>, <em>website</em> or <em>quickly</em> actually mean.</p>
+  <p>BriefReady is a web application that takes one pasted project request and returns a structured draft brief. It reads the request the way a careful senior consultant would. It separates the requirements the client has <strong>confirmed</strong> from wording that is <strong>unclear</strong> and decisions that are <strong>missing</strong> altogether. Every confirmed or unclear item carries a verbatim citation from the original text. The deliverables checklist is built from confirmed details only, and every unresolved field reads <em>To be confirmed</em>. The result is a short, prioritised list of questions that the user can edit, copy and send to the client within minutes.</p>
+  <p>Many tools can summarise text. What sets BriefReady apart is an architectural commitment we call <strong>Quote or Query</strong>. A language model may <em>propose</em> a requirement, but it cannot <em>confirm</em> one. Confirmation happens only when a deterministic verifier finds the cited phrase, character for character, in the client's original message. Anything that fails this check is automatically downgraded and turned into a question. The constraint in the problem statement, <em>“without presenting assumptions as facts”</em>, is therefore enforced by code, not left to a prompt.</p>
+
+  <div class="callout">
+    <span class="label">In one sentence</span>
+    <p>BriefReady converts a vague request into an evidence-linked brief and a ready-to-send question list, and it is designed so that it cannot silently invent scope.</p>
+  </div>
+
+  <h3>How this document answers the Round 1 criteria</h3>
+  <table class="rubric">
+    <tr><th>Judging criterion</th><th class="c">Points</th><th>Where we address it</th></tr>
+    <tr><td>Understanding of the problem statement</td><td>25</td><td>§1 Problem definition and evidence · §2 Users and setting · §3 Research · §4 Anatomy of an ambiguous request</td></tr>
+    <tr><td>The proposed solution</td><td>25</td><td>§5 Solution and value proposition · §6 End-to-end workflow · §7 Features</td></tr>
+    <tr><td>Technical plan</td><td>20</td><td>§8 Architecture and stack · §9 Data model, sources and integrations · §11 Evaluation plan</td></tr>
+    <tr><td>Originality of approach</td><td>15</td><td>§5.2 Quote or Query · §8.3 Grounding verifier · §12 The three named improvements</td></tr>
+    <tr><td>Feasibility and scope</td><td>15</td><td>§13 Development plan and roles · §14 Risks · explicit out-of-scope list in §7.3</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1. PROBLEM ============ -->
+<section>
+  <h2><span class="num">1</span>Problem Definition and Evidence</h2>
+  <h3>1.1 The problem, stated precisely</h3>
+  <p>Freelancers and small teams receive project requests through informal channels such as WhatsApp, email, LinkedIn messages and marketplace chats. These messages are written quickly by people who are experts in their own business but not in software delivery. As a result, they routinely omit the very facts on which price, timeline and acceptance depend: the number of pages, the features required, who supplies the content, the deadline, and what “done” means.</p>
+  <p>The builder then faces an uncomfortable choice. They can ask many questions and risk appearing slow or unprofessional. Or they can fill the gaps with their own reasonable guesses. The second option is far more common, and it is where the damage starts. Each guess is a private assumption that the client has never seen and never agreed to. The disagreement surfaces weeks later as revisions, unpaid scope, missed deadlines and damaged trust.</p>
+
+  <div class="pull" style="margin:3.5mm 0">The defect is not that requests are short. It is that the gaps in them are invisible, so they are filled silently instead of being resolved openly.</div>
+
+  <h3>1.2 Why this is a real and costly problem</h3>
+  <table>
+    <tr><th style="width:30%">Evidence</th><th>What it shows</th><th style="width:14%">Source</th></tr>
+    <tr><td><strong>47%</strong> of unsuccessful projects</td><td>PMI surveyed more than 2,000 practitioners and business analysts and found that nearly half of unsuccessful projects fail to meet their goals because of poor requirements management.</td><td>PMI, 2014<sup class="ref">[1]</sup></td></tr>
+    <tr><td>Top-three cause of failure</td><td>PMI's <em>Pulse of the Profession</em> lists inaccurate requirements gathering among the three most frequently cited primary causes of project failure. It sits alongside changing objectives, which is the same problem appearing later in the project.</td><td>PMI, 2018<sup class="ref">[2]</sup></td></tr>
+    <tr><td>Defects compound with time</td><td>NASA's study of error-cost escalation found that a requirements error costs many times more to correct once it reaches design, build or operation than at the requirements stage.</td><td>Stecklein et&nbsp;al., NASA, 2004<sup class="ref">[3]</sup></td></tr>
+    <tr><td><strong>64 million</strong> U.S. freelancers</td><td>38% of the U.S. workforce freelanced in 2023. Of these, 47% (about 30 million people) provided knowledge services such as programming, marketing, IT and consulting. These are exactly the people who receive written briefs.</td><td>Upwork, 2023<sup class="ref">[4]</sup></td></tr>
+  </table>
+  <p>Large organisations reduce this risk with business analysts and discovery workshops. A freelancer or a three-person studio has neither, so the people most exposed to ambiguity have the fewest tools to manage it. That gap is BriefReady's market.</p>
+
+  <h3>1.3 Why existing approaches fall short</h3>
+  <table>
+    <tr><th style="width:24%">Current approach</th><th>Limitation</th></tr>
+    <tr><td>Replying from memory</td><td>Depends on the builder's experience. Omissions, the things nobody mentioned, are the easiest to miss.</td></tr>
+    <tr><td>Static brief templates and questionnaires</td><td>Generic. They ask every client every question regardless of what the client has already said, so clients find them tedious and abandon them.</td></tr>
+    <tr><td>General-purpose AI chatbots</td><td>Fluent but unreliable for this task. Asked to “write a brief”, they fill gaps with plausible inventions, such as five pages, a blog or a four-week timeline, and present them in the same confident tone as real requirements. In this context they <em>create</em> the exact problem we are trying to remove.</td></tr>
+    <tr><td>Project-management suites</td><td>Track work <em>after</em> scope is agreed. None of them interrogates a raw request before work begins.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2. USERS ============ -->
+<section>
+  <h2><span class="num">2</span>Target Users and Organisational Setting</h2>
+  <div class="grid3">
+    <div class="card">
+      <h4>Primary · Independent freelancer</h4>
+      <p>A web developer, designer or marketer working alone, often juggling several clients across platforms.</p>
+      <ul><li><b>Needs:</b> to quote accurately and look professional quickly</li><li><b>Pain:</b> unpaid revisions caused by unstated expectations</li><li><b>Success:</b> a clarifying message sent within ten minutes of the enquiry</li></ul>
+    </div>
+    <div class="card">
+      <h4>Primary · Small studio lead</h4>
+      <p>The founder or project lead of a two-to-ten person agency who triages incoming requests before assigning them.</p>
+      <ul><li><b>Needs:</b> a consistent intake standard across the team</li><li><b>Pain:</b> juniors start work on guessed scope</li><li><b>Success:</b> every project starts from a reviewed brief</li></ul>
+    </div>
+    <div class="card">
+      <h4>Secondary · Student and early-career builder</h4>
+      <p>College developers taking their first paid projects or internal requests from clubs and departments.</p>
+      <ul><li><b>Needs:</b> guidance on what to ask</li><li><b>Pain:</b> don't yet know which details matter</li><li><b>Success:</b> learns professional scoping habits by example</li></ul>
+    </div>
+  </div>
+
+  <h3>2.1 Organisational setting</h3>
+  <p>BriefReady is used at a single, well-defined moment: <strong>between receiving a request and replying to it.</strong> The typical setting is informal and fast. A message arrives on a phone or in an inbox, and the builder wants to reply professionally the same day. There is no procurement process, no analyst and no formal document. The tool therefore has to work in under a minute, require no account or setup, and produce output that can be pasted straight back into the same chat or email thread.</p>
+  <p>Within a studio, BriefReady also works as a lightweight <em>intake gate</em>. A lead can require that a reviewed brief, with every <em>To be confirmed</em> field resolved or consciously accepted, exists before a project is scheduled. This turns an individual habit into a team standard without adopting a heavyweight requirements tool.</p>
+
+  <h3>2.2 Jobs to be done</h3>
+  <table>
+    <tr><th style="width:32%">When I…</th><th style="width:34%">I want to…</th><th>So that…</th></tr>
+    <tr><td>receive a vague request by chat</td><td>see instantly what is actually agreed</td><td>I don't build on assumptions</td></tr>
+    <tr><td>need to reply to the client</td><td>send a short, prioritised set of questions</td><td>I look competent rather than difficult</td></tr>
+    <tr><td>prepare a quotation</td><td>work from a brief that marks unknowns honestly</td><td>my price reflects real scope</td></tr>
+    <tr><td>hand work to a teammate</td><td>share one source of truth with citations</td><td>nobody reinterprets the client's words</td></tr>
+  </table>
+</section>
+
+<!-- ============ 3. RESEARCH ============ -->
+<section>
+  <h2><span class="num">3</span>Research and Supporting Evidence</h2>
+  <p>Our research has three strands: desk research into published evidence, analysis of real-world request artefacts, and structured primary research with practising freelancers. We report only what we have actually collected. Primary findings will be added to this plan as they come in and carried into the Round 2 submission.</p>
+
+  <h3>3.1 Desk research: key findings</h3>
+  <ol>
+    <li><strong>Requirements failures are the dominant, preventable cause of project failure.</strong> They appear consistently across a decade of PMI research<sup class="ref">[1][2]</sup> and are cheapest to correct at the very beginning<sup class="ref">[3]</sup>. Earlier detection is the highest-leverage intervention available.</li>
+    <li><strong>The affected population is very large and mostly unsupported.</strong> Tens of millions of knowledge-service freelancers<sup class="ref">[4]</sup> work without the analyst support that larger organisations take for granted.</li>
+    <li><strong>The vocabulary of ambiguity is small and predictable.</strong> Practitioner guidance on scope creep<sup class="ref">[5]</sup> repeatedly points to the same handful of vague adjectives (<em>modern, simple, clean, professional</em>), urgency terms (<em>ASAP, quickly, soon</em>) and hedges (<em>if possible, maybe, something like</em>). This makes a high-precision rule layer feasible and lets us avoid relying on AI alone.</li>
+    <li><strong>The decisions that are omitted are equally predictable.</strong> For a given project type, such as a website, mobile app, logo or campaign, the decisions that determine cost and acceptance form a short, stable list. A request can be checked against it.</li>
+  </ol>
+
+  <h3>3.2 Artefact analysis</h3>
+  <p>We are assembling a corpus of project requests from public freelance job posts and forum threads where freelancers share client messages, together with anonymised requests that team members have received personally. Each request is annotated with the confirmed facts, vague terms and missing decisions it contains. The corpus serves two purposes: it validates the problem, and it becomes the <strong>gold-standard test set</strong> used to measure BriefReady in §11. All personal and business identifiers are removed before a request enters the corpus.</p>
+
+  <h3>3.3 Primary research protocol</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>Semi-structured interviews</h4>
+      <p><b>Participants:</b> 8–10 freelancers and studio leads (web, design, marketing).<br><b>Format:</b> 20-minute call or chat, notes taken with consent.</p>
+      <ul>
+        <li>Walk us through the last vague request you received.</li>
+        <li>What did you assume, and what turned out to be wrong?</li>
+        <li>What do you ask every new client, and what do you forget?</li>
+        <li>How do you phrase questions so you don't seem difficult?</li>
+        <li>Would you trust an AI-drafted brief? What would break that trust?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Short survey</h4>
+      <p><b>Target:</b> 30+ respondents via student developer communities and freelancer groups.<br><b>Format:</b> 8 questions, under 3 minutes, anonymous.</p>
+      <ul>
+        <li>How often does a first request omit pages, content, deadline or acceptance criteria? <span class="muted">(5-point scale)</span></li>
+        <li>How many revision rounds did your last project need beyond what you expected?</li>
+        <li>Which missing detail costs you the most time?</li>
+        <li>How long do you spend writing your first clarifying reply?</li>
+        <li>Which output would you use: brief, checklist, or questions?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="label">Research integrity</span>
+    <p>All participants will give informed consent, responses will be anonymised, and no figures will be reported beyond what participants actually told us. Results will be presented with the sample size stated, so that judges can weigh the evidence appropriately.</p>
+  </div>
+</section>
+
+<!-- ============ 4. ANATOMY ============ -->
+<section>
+  <h2><span class="num">4</span>Anatomy of an Ambiguous Request</h2>
+  <p>To show the problem concretely, and to show exactly what BriefReady will produce, we analyse a representative request of the kind freelancers receive every day. Vague terms are <mark class="v">highlighted amber</mark>, and explicitly stated facts are <mark class="c">highlighted green</mark>.</p>
+
+  <div class="callout" style="border-left-color: var(--navy)">
+    <span class="label" style="color:var(--navy)">Original request, pasted as received</span>
+    <p class="quote" style="font-size:10.6pt; line-height:1.7">“Hi! We're opening our second bakery branch next month and need a <mark class="v">modern</mark> website <mark class="v">ASAP</mark>. It should have a <mark class="c">home page, menu, and a contact page with a map</mark>. We'd like <mark class="v">online orders too if possible</mark>. Keep it <mark class="v">simple and clean</mark>. <mark class="c">Our logo is ready</mark>, I'll send photos later. Budget is <mark class="v">around</mark> 40,000.”</p>
+  </div>
+
+  <h3>4.1 Item-by-item review</h3>
+  <table>
+    <tr><th style="width:12%">Status</th><th style="width:28%">Point</th><th style="width:32%">Evidence (verbatim)</th><th>Why it matters</th></tr>
+    <tr><td><span class="tag ok">Confirmed</span></td><td>Pages: Home, Menu, Contact</td><td class="quote">“home page, menu, and a contact page”</td><td>Defines minimum page scope.</td></tr>
+    <tr><td><span class="tag ok">Confirmed</span></td><td>Contact page includes a map</td><td class="quote">“a contact page with a map”</td><td>Explicit feature.</td></tr>
+    <tr><td><span class="tag ok">Confirmed</span></td><td>Client supplies the logo</td><td class="quote">“Our logo is ready”</td><td>Content responsibility stated.</td></tr>
+    <tr><td><span class="tag warn">Unclear</span></td><td>Visual style</td><td class="quote">“modern”, “simple and clean”</td><td>Subjective. Needs reference sites.</td></tr>
+    <tr><td><span class="tag warn">Unclear</span></td><td>Deadline</td><td class="quote">“ASAP”, “next month”</td><td>The branch opens next month, but the website launch date is never stated.</td></tr>
+    <tr><td><span class="tag warn">Unclear</span></td><td>Online ordering</td><td class="quote">“online orders too if possible”</td><td>Optional wording on the single largest cost driver.</td></tr>
+    <tr><td><span class="tag warn">Unclear</span></td><td>Photography</td><td class="quote">“I'll send photos later”</td><td>Supplier named, but no date or quantity given.</td></tr>
+    <tr><td><span class="tag warn">Unclear</span></td><td>Budget</td><td class="quote">“around 40,000”</td><td>Approximate. Currency not stated.</td></tr>
+    <tr><td><span class="tag miss">Missing</span></td><td>Who writes the text content</td><td class="muted">Not mentioned</td><td>A frequent cause of delay.</td></tr>
+    <tr><td><span class="tag miss">Missing</span></td><td>Payments, delivery area, order handling</td><td class="muted">Not mentioned</td><td>Required if ordering is in scope.</td></tr>
+    <tr><td><span class="tag miss">Missing</span></td><td>Domain, hosting, post-launch updates</td><td class="muted">Not mentioned</td><td>Ongoing cost and ownership.</td></tr>
+    <tr><td><span class="tag miss">Missing</span></td><td>Definition of done and revision rounds</td><td class="muted">Not mentioned</td><td>Without these, the project has no agreed end.</td></tr>
+  </table>
+  <p>A conventional AI assistant would happily write <em>“a five-page responsive site with online ordering via Stripe, delivered in three weeks”</em>. That sentence is fluent and confident, and almost all of it is invented. BriefReady's output for the same request confirms three facts, flags five ambiguities, raises four missing decisions, and turns them into the prioritised questions shown in §6.</p>
+</section>
+
+<!-- ============ 5. SOLUTION ============ -->
+<section>
+  <h2><span class="num">5</span>Proposed Solution and Value Proposition</h2>
+  <h3>5.1 The product</h3>
+  <p>BriefReady is a single-purpose web application. The user pastes one request, presses <em>Review</em>, and within seconds sees a two-pane workspace. On the left is the original request, with every cited phrase highlighted. On the right are four synchronised views: <strong>Review</strong> (every point labelled Confirmed, Unclear or Missing), <strong>Brief</strong> (an editable draft brief), <strong>Checklist</strong> (deliverables built only from confirmed facts) and <strong>Questions</strong> (a prioritised list ready to send). Everything is editable, and each view can be copied as clean text, as Markdown, or as a ready-written client message.</p>
+
+  <h3>5.2 Originality: the Quote or Query principle</h3>
+  <p>Our central design decision is that <strong>every statement in the output must be either anchored or asked.</strong> A requirement is <em>anchored</em> when it carries a verbatim span from the original request that a deterministic verifier has located in the source text. Anything that cannot be anchored is not deleted and not guessed. It is <em>asked</em>: it becomes an Unclear or Missing item and generates a client question. There is no third category in which plausible assumptions could hide.</p>
+  <div class="grid3">
+    <div class="card"><h4>1 · Grounded by construction</h4><p>The model proposes a status and a quote for each item. Code then checks that the quote exists in the original. A failed check means automatic downgrade. The model cannot confirm anything by itself.</p></div>
+    <div class="card"><h4>2 · Hybrid intelligence</h4><p>A transparent rule layer catches vague terms, dates, money and responsibility phrases with high precision. The language model adds contextual understanding. Each covers the other's blind spots.</p></div>
+    <div class="card"><h4>3 · Decisions, not just text</h4><p>Missing items come from a project-type <em>decision map</em>, a curated list of choices that drive cost and acceptance. This lets BriefReady detect what was never said, which pure extraction cannot do.</p></div>
+  </div>
+
+  <h3>5.3 Value proposition</h3>
+  <table>
+    <tr><th style="width:22%">For</th><th>Value delivered</th></tr>
+    <tr><td>The builder</td><td>A professional, evidence-backed reply in minutes instead of an hour. More accurate quotes. Fewer unpaid revisions. A written record of what was actually agreed.</td></tr>
+    <tr><td>The client</td><td>A short, intelligent set of questions instead of a 40-field form. Visible proof that the builder has read the request carefully. No surprises at delivery.</td></tr>
+    <tr><td>The relationship</td><td>Expectations are aligned <em>before</em> money and time are committed. Disagreement moves from the end of the project, where it is expensive, to the start, where it is cheap.</td></tr>
+  </table>
+  <div class="pull">BriefReady does not try to answer the client's questions for them. It makes sure the right questions are asked.</div>
+</section>
+
+<!-- ============ 6. WORKFLOW ============ -->
+<section>
+  <h2><span class="num">6</span>End-to-End Product Workflow</h2>
+  <div class="flow-diagram">
+    <div class="step"><span class="n">1</span><b>Paste</b>User pastes one request. Length is checked and optional PII masking is applied.</div><div class="arrow">›</div>
+    <div class="step"><span class="n">2</span><b>Classify</b>Project type is detected (website, app, design…) to select a decision map.</div><div class="arrow">›</div>
+    <div class="step"><span class="n">3</span><b>Extract</b>Rule layer and LLM produce candidate items with quotes, in parallel.</div><div class="arrow">›</div>
+    <div class="step"><span class="n">4</span><b>Verify</b>Grounding verifier checks every quote against the source and downgrades failures.</div><div class="arrow">›</div>
+    <div class="step"><span class="n">5</span><b>Compose</b>Brief, checklist and ranked questions are generated from verified items only.</div><div class="arrow">›</div>
+    <div class="step"><span class="n">6</span><b>Review &amp; send</b>User edits, accepts or rejects items, then copies or exports.</div>
+  </div>
+  <figcaption>Figure 1. The six-stage pipeline. Stages 3 and 4 enforce the Quote or Query guarantee.</figcaption>
+
+  <h3>6.1 What the user sees</h3>
+  <div class="mock">
+    <div class="bar"><i></i><i></i><i></i>&nbsp; briefready.app/review</div>
+    <div class="body">
+      <div class="pane">
+        <div class="t">Original request</div>
+        <div class="src">Hi! We're opening our second bakery branch next month and need a <mark class="v">modern</mark> website <mark class="v">ASAP</mark>. It should have a <mark class="c">home page, menu, and a contact page with a map</mark>. We'd like <mark class="v">online orders too if possible</mark>…</div>
+      </div>
+      <div class="pane">
+        <div class="tabs"><span class="on">Review</span><span>Brief</span><span>Checklist</span><span>Questions</span></div>
+        <div class="row"><span class="tag ok">Confirmed</span><span>Pages: Home, Menu, Contact</span></div>
+        <div class="row"><span class="tag ok">Confirmed</span><span>Map on the contact page</span></div>
+        <div class="row"><span class="tag warn">Unclear</span><span>“ASAP”: no launch date given</span></div>
+        <div class="row"><span class="tag warn">Unclear</span><span>“if possible”: is ordering in scope?</span></div>
+        <div class="row"><span class="tag miss">Missing</span><span>Who writes the page text?</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Figure 2. Low-fidelity layout. Selecting any item highlights its source phrase on the left, and the reverse also works.</figcaption>
+
+  <h3>6.2 Generated outputs for the example request</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>Draft brief (excerpt)</h4>
+      <p><b>Project:</b> Website for a bakery's second branch<br>
+      <b>Pages:</b> Home · Menu · Contact (with map)<br>
+      <b>Online ordering:</b> <i>To be confirmed</i><br>
+      <b>Launch date:</b> <i>To be confirmed</i><br>
+      <b>Visual direction:</b> <i>To be confirmed</i> (client said “modern”, “simple and clean”)<br>
+      <b>Content:</b> Logo supplied by client · Photos supplied by client, date <i>to be confirmed</i> · Text <i>to be confirmed</i><br>
+      <b>Budget:</b> <i>To be confirmed</i> (client indicated “around 40,000”)</p>
+    </div>
+    <div class="card">
+      <h4>Questions for the client, ranked</h4>
+      <ol class="small" style="padding-left:4mm">
+        <li><span class="tag p1">High</span> Should customers be able to place and pay for orders online at launch, or can that come later?</li>
+        <li><span class="tag p1">High</span> What date must the website be live, and is it tied to the branch opening?</li>
+        <li><span class="tag p1">High</span> Who will write the text for each page?</li>
+        <li><span class="tag p2">Med</span> Could you share two or three websites whose style you like?</li>
+        <li><span class="tag p2">Med</span> Is the budget of around 40,000 fixed, and in which currency?</li>
+        <li><span class="tag p2">Med</span> When will the photos be ready, and roughly how many?</li>
+      </ol>
+    </div>
+  </div>
+  <p class="small muted">Questions are ranked by <em>scope impact</em>, meaning their likely effect on cost, timeline or acceptance. Each is phrased in plain, courteous language a client can answer in one line, and the list is capped at seven so that clients actually reply.</p>
+</section>
+
+<!-- ============ 7. FEATURES ============ -->
+<section>
+  <h2><span class="num">7</span>Planned Features and Scope</h2>
+  <h3>7.1 Core features (MVP, all required by the problem statement)</h3>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:28%">Feature</th><th>Behaviour</th></tr>
+    <tr><td>F1</td><td>Single-request input</td><td>Large paste area with live character count, sample requests for first-time users, and the original text displayed permanently beside the review.</td></tr>
+    <tr><td>F2</td><td>Structured extraction</td><td>Deliverables, features, constraints, dates, budget and responsibilities are extracted only when they are explicitly stated.</td></tr>
+    <tr><td>F3</td><td>Three-state labelling with citations</td><td>Every point is labelled Confirmed, Unclear or Missing. Confirmed and Unclear items always show the verbatim source phrase.</td></tr>
+    <tr><td>F4</td><td>Vague-term detection</td><td>Flags subjective, urgent and hedging language (<em>modern, simple, ASAP, if possible</em>) and explains why each term needs clarification.</td></tr>
+    <tr><td>F5</td><td>Missing-decision detection</td><td>Compares the request against a decision map for its project type and surfaces any unanswered decision that would change cost or acceptance.</td></tr>
+    <tr><td>F6</td><td>Editable brief and checklist</td><td>Built only from confirmed items. Unresolved fields read <em>To be confirmed</em>. Inline editing with undo.</td></tr>
+    <tr><td>F7</td><td>Prioritised client questions</td><td>A short ranked list, editable and reorderable, that can be copied as a list or as a ready-written message.</td></tr>
+    <tr><td>F8</td><td>Copy and export</td><td>One-click copy of any view as plain text or Markdown. Print-friendly brief.</td></tr>
+  </table>
+
+  <h3>7.2 Distinguishing features</h3>
+  <ul>
+    <li><strong>Two-way traceability.</strong> Selecting an item highlights its source phrase, and selecting a phrase reveals every item derived from it.</li>
+    <li><strong>Human override with audit trail.</strong> The user may promote, demote or delete any item. Manual changes are visibly marked as “edited by you”, so authorship is never ambiguous.</li>
+    <li><strong>Resilient offline mode.</strong> If the AI service is unavailable, the rule layer alone still produces a useful, fully grounded review. The core workflow never fails completely.</li>
+    <li><strong>Accessible by default.</strong> Status is conveyed by text label as well as colour, the interface is fully keyboard-operable, and contrast meets WCAG 2.2 AA.</li>
+  </ul>
+
+  <h3>7.3 Explicitly out of scope</h3>
+  <p>To protect feasibility, we will <strong>not</strong> build user accounts, cloud storage of requests, email or chat integrations, multi-request projects, pricing estimates, or contract generation. The problem statement asks for none of these, and each would add privacy risk and dilute the core workflow. The architecture leaves room for them later (§14).</p>
+</section>
+
+<!-- ============ 8. ARCHITECTURE ============ -->
+<section>
+  <h2><span class="num">8</span>Architecture and Technology Stack</h2>
+  <div class="arch">
+    <div class="tier"><div class="hd">Frontend · Browser</div>
+      <ul><li>Next.js (React, TypeScript)</li><li>Tailwind CSS + accessible headless components</li><li>Two-pane review workspace</li><li>Inline editor for brief and checklist</li><li>Clipboard and Markdown export</li><li>Draft kept only in the browser session</li></ul></div>
+    <div class="tier"><div class="hd alt">Backend · Analysis API</div>
+      <ul><li>Python · FastAPI</li><li>Input guard and PII masking</li><li>Rule engine (lexicon, dates, money, roles)</li><li>LLM extractor with strict JSON schema</li><li><b>Grounding verifier</b></li><li>Composer: brief, checklist, ranked questions</li></ul></div>
+    <div class="tier"><div class="hd grey">Knowledge &amp; Models</div>
+      <ul><li>Vague-term lexicon (versioned JSON)</li><li>Project-type decision maps</li><li>Question templates</li><li>Hosted LLM behind a provider-neutral adapter</li><li>Gold test set for evaluation</li></ul></div>
+  </div>
+  <figcaption>Figure 3. Three-tier architecture. The backend is stateless, and no request text is written to disk.</figcaption>
+
+  <h3>8.1 Technology choices and rationale</h3>
+  <table>
+    <tr><th style="width:20%">Layer</th><th style="width:26%">Choice</th><th>Rationale</th></tr>
+    <tr><td>Frontend</td><td>Next.js · React · TypeScript · Tailwind</td><td>Fast to build, strongly typed, and simple to deploy. Shared TypeScript types mirror the backend schema, which prevents contract drift.</td></tr>
+    <tr><td>Backend</td><td>Python 3.12 · FastAPI · Pydantic</td><td>Pydantic validates every model response against a strict schema. Python offers mature date and text-processing libraries for the rule layer.</td></tr>
+    <tr><td>Language model</td><td>Hosted LLM (e.g. Anthropic Claude) via adapter</td><td>Strong instruction-following and structured output. The adapter keeps the system provider-neutral and lets us swap models without touching business logic.</td></tr>
+    <tr><td>Rule layer</td><td>Custom lexicon, regex, <code>dateparser</code></td><td>Deterministic, explainable and testable. It catches the most common ambiguities even when the AI is unavailable.</td></tr>
+    <tr><td>Testing &amp; deployment</td><td>Pytest · Vitest · Playwright · Vercel · Render</td><td>Unit tests for rules and verifier, an end-to-end workflow test, and free HTTPS hosting with a public link for judges.</td></tr>
+  </table>
+
+  <h3>8.2 Analysis pipeline in detail</h3>
+  <ol>
+    <li><strong>Guard.</strong> Rejects empty or oversized input (about 8,000 characters) and optionally masks emails and phone numbers before any external call.</li>
+    <li><strong>Rule pass.</strong> Tags vague terms, dates, amounts, quantities and responsibility phrases (<em>“we will provide”</em>), each with exact character offsets.</li>
+    <li><strong>Model pass.</strong> The LLM receives the request, delimited as untrusted data, with the decision map, and returns schema-bound items <code>{category, statement, status, quote}</code>. It is instructed never to infer and always to quote.</li>
+    <li><strong>Verify, merge and compose.</strong> Quotes are verified (§8.3), findings are de-duplicated by overlapping spans, and the brief, checklist and ranked questions are composed from verified items only.</li>
+  </ol>
+
+  <h3>8.3 The grounding verifier, our core technical safeguard</h3>
+  <div class="callout">
+    <span class="label">Deterministic rule</span>
+    <p>For every item labelled Confirmed or Unclear, the verifier searches for the cited quote in the original request using exact matching after whitespace and quotation-mark normalisation. <strong>If the quote is not found, a Confirmed item is downgraded to Unclear and a question is generated.</strong> Character offsets are stored so that the interface can highlight the source. Items labelled Missing must <em>not</em> carry a quote, because their whole point is that the client did not say it. The verifier is around a hundred lines of pure, fully unit-tested code, and it is the reason we can make a guarantee rather than a hope.</p>
+  </div>
+</section>
+
+<!-- ============ 9. DATA ============ -->
+<section class="flow">
+  <h2><span class="num">9</span>Data Model, Data Sources and Integrations</h2>
+  <h3>9.1 Core data model</h3>
+  <table>
+    <tr><th style="width:22%">Entity</th><th style="width:38%">Key fields</th><th>Notes</th></tr>
+    <tr><td><code>Request</code></td><td><code>text</code>, <code>project_type</code>, <code>masked</code></td><td>Lives only in memory for the duration of a single API call.</td></tr>
+    <tr><td><code>Item</code></td><td><code>id</code>, <code>category</code>, <code>statement</code>, <code>status</code>, <code>quote</code>, <code>span</code>, <code>source</code>, <code>edited</code></td><td><code>status</code> ∈ {Confirmed, Unclear, Missing}. <code>source</code> ∈ {rule, model, user}.</td></tr>
+    <tr><td><code>VagueTerm</code></td><td><code>term</code>, <code>span</code>, <code>reason</code></td><td>Explains <em>why</em> the term is ambiguous.</td></tr>
+    <tr><td><code>BriefField</code></td><td><code>label</code>, <code>value</code>, <code>item_ids</code></td><td>Value is “To be confirmed” unless it is backed by a confirmed item.</td></tr>
+    <tr><td><code>Question</code></td><td><code>text</code>, <code>priority</code>, <code>impact</code>, <code>item_id</code></td><td>Always linked to the item that triggered it.</td></tr>
+  </table>
+  <p class="small muted">Categories: deliverable · feature · content · timeline · budget · responsibility · constraint · acceptance.</p>
+
+  <h3>9.2 Data sources</h3>
+  <ul>
+    <li><strong>User input:</strong> the single pasted request. This is the only runtime data source.</li>
+    <li><strong>Vague-term lexicon:</strong> curated by the team from practitioner literature and our corpus. It is grouped into <em>subjective</em> (modern, clean), <em>temporal</em> (ASAP, soon), <em>hedging</em> (if possible, maybe) and <em>quantitative</em> (a few, some) terms.</li>
+    <li><strong>Decision maps:</strong> team-authored checklists of cost- and acceptance-driving decisions for each supported project type: website, web app, mobile app, branding/design, and marketing content.</li>
+    <li><strong>Evaluation corpus:</strong> anonymised, hand-annotated requests from §3.2. It is used only for testing and is never shipped to users.</li>
+  </ul>
+
+  <h3>9.3 Integrations</h3>
+  <p>In line with the problem statement, BriefReady requires <strong>no third-party integrations</strong>. The only external service is the language-model API, called server-side so that keys never reach the browser. The product remains functional, in reduced form, without it.</p>
+</section>
+
+<!-- ============ 10. RESPONSIBLE ============ -->
+<section>
+  <h2><span class="num">10</span>Responsible Design: Privacy, Security and Human Oversight</h2>
+  <div class="grid3">
+    <div class="card">
+      <h4>Privacy</h4>
+      <ul>
+        <li>No accounts, no database, no request text stored on our servers</li>
+        <li>Optional masking of emails and phone numbers before AI processing</li>
+        <li>Drafts held only in the user's browser session and clearable in one click</li>
+        <li>AI provider used under terms that exclude training on API data</li>
+        <li>A plain-language privacy note beside the input box</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Security</h4>
+      <ul>
+        <li>API keys held server-side only; HTTPS everywhere</li>
+        <li>Input size limits and per-IP rate limiting</li>
+        <li><b>Prompt-injection resistance:</b> the request is delimited as data, model output is schema-validated, and the verifier prevents injected text from creating confirmed facts</li>
+        <li>All rendered text escaped to prevent XSS</li>
+        <li>Dependencies pinned and scanned</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Human oversight</h4>
+      <ul>
+        <li>Output is explicitly labelled a <em>draft for review</em> and never final</li>
+        <li>Every item shows its evidence, so the user can verify it in seconds</li>
+        <li>The user can override any label; edits are marked as human-authored</li>
+        <li>Nothing is sent to the client automatically, because the user decides</li>
+        <li>Missing items are framed as questions, not as accusations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="label">Failure modes we design against</span>
+    <p><b>Hallucinated scope</b> is blocked by the grounding verifier. <b>Over-flagging</b>, which would drown users in trivial questions, is limited by capping the list and ranking by impact. <b>Misplaced trust</b> is reduced by always showing evidence and labelling output as a draft. <b>Bias in tone</b> is avoided by question templates written to be neutral and courteous across cultures and levels of technical fluency.</p>
+  </div>
+</section>
+
+<!-- ============ 11. EVALUATION ============ -->
+<section>
+  <h2><span class="num">11</span>Evaluation Plan</h2>
+  <p>We will measure BriefReady against the annotated gold set described in §3.2, aiming for at least 40 requests across all supported project types. These are our targets for the Round 2 build:</p>
+  <table>
+    <tr><th style="width:30%">Metric</th><th>Definition</th><th class="c" style="width:14%">Target</th></tr>
+    <tr><td><strong>False-confirmation rate</strong></td><td>Share of Confirmed items not supported by the source text. This is our headline safety metric.</td><td class="c"><strong>0%</strong></td></tr>
+    <tr><td>Citation validity</td><td>Share of Confirmed and Unclear items whose quote is found verbatim in the source</td><td class="c">100%</td></tr>
+    <tr><td>Vague-term recall</td><td>Share of annotated vague terms that are flagged</td><td class="c">≥ 90%</td></tr>
+    <tr><td>Missing-decision recall</td><td>Share of annotated missing decisions that are surfaced</td><td class="c">≥ 80%</td></tr>
+    <tr><td>Confirmed-item recall</td><td>Share of annotated explicit facts captured as Confirmed</td><td class="c">≥ 85%</td></tr>
+    <tr><td>Latency</td><td>Time from <em>Review</em> to a rendered result (median)</td><td class="c">&lt; 8 s</td></tr>
+    <tr><td>Usefulness</td><td>Freelancer rating: “I would send these questions with minor edits” (1–5)</td><td class="c">≥ 4.0</td></tr>
+  </table>
+  <p>We will also run five or more moderated usability sessions with freelancers from our interview group. Participants will paste a real request, edit the result and send it, while we observe time to completion and points of confusion. Findings will feed directly into Round 2 and Round 3.</p>
+</section>
+
+<!-- ============ 12. IMPROVEMENTS ============ -->
+<section class="flow">
+  <h2><span class="num">12</span>The Three Named Improvements</h2>
+  <p>Beyond the baseline capabilities in the problem statement, we commit to three improvements. Progress on them will be demonstrated in Round 2 and delivered in full by Round 3.</p>
+  <div class="grid3">
+    <div class="card">
+      <h4>I · Verified two-way traceability</h4>
+      <p>Every Confirmed and Unclear item is machine-verified against the source and linked to its exact character span. Selecting an item highlights the phrase, and selecting a phrase shows its items.</p>
+      <p class="small muted"><b>Measured by:</b> 0% false confirmations; 100% citation validity.</p>
+    </div>
+    <div class="card">
+      <h4>II · Impact-ranked, client-ready questions</h4>
+      <p>Questions are scored by their effect on cost, timeline and acceptance, capped at seven, and offered both as a list and as a polite, ready-to-send message in a selectable tone (formal or friendly).</p>
+      <p class="small muted"><b>Measured by:</b> usefulness rating ≥ 4.0; edits per question.</p>
+    </div>
+    <div class="card">
+      <h4>III · Answer-in, brief-out loop</h4>
+      <p>The user pastes the client's reply. BriefReady maps each answer to its open question, promotes resolved items to Confirmed with the reply as new evidence, and shows exactly what changed.</p>
+      <p class="small muted"><b>Measured by:</b> share of To-be-confirmed fields correctly resolved from replies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. PLAN ============ -->
+<section>
+  <h2><span class="num">13</span>Development Plan and Role Allocation</h2>
+  <p>In accordance with the event rules, <strong>no product code has been written before the official build window.</strong> Everything in this document is planning, research and design. Development will follow the phased plan below, with every phase ending in a working, deployable state so that the core workflow is never at risk.</p>
+  <table>
+    <tr><th style="width:17%">Phase</th><th style="width:38%">Deliverables</th><th>Exit criterion</th></tr>
+    <tr><td><strong>0 · Foundations</strong><br><span class="small muted">Build window opens</span></td><td>Repository, CI, shared schema, deployment skeleton for frontend and API</td><td>An empty app is live at a public URL</td></tr>
+    <tr><td><strong>1 · Core pipeline</strong></td><td>Rule engine, LLM extractor, grounding verifier, composer; unit tests</td><td>The example request in §4 returns the correct labels through the API</td></tr>
+    <tr><td><strong>2 · Workspace UI</strong></td><td>Paste screen, two-pane review, four tabs, editing, copy and export</td><td>End-to-end workflow runs in the browser</td></tr>
+    <tr><td><strong>3 · Round 2 submission</strong></td><td>Improvements I and II, gold-set evaluation, first user tests, architecture write-up</td><td>All Round 2 items submitted</td></tr>
+    <tr><td><strong>4 · Hardening</strong></td><td>Improvement III, offline mode, accessibility audit, error handling, performance</td><td>All evaluation targets met or variance explained</td></tr>
+    <tr><td><strong>5 · Round 3 submission</strong></td><td>Final product, report, testing evidence, roadmap</td><td>All Round 3 items submitted</td></tr>
+  </table>
+
+  <h3>13.1 Role allocation</h3>
+  <table>
+    <tr><th style="width:24%">Member</th><th style="width:26%">Role</th><th>Primary responsibilities</th></tr>
+    <tr><td><span class="placeholder">[Member 1]</span></td><td>Product &amp; research lead</td><td>Interviews, survey, gold-set annotation, decision maps, question templates, submission documents</td></tr>
+    <tr><td><span class="placeholder">[Member 2]</span></td><td>Backend &amp; AI engineer</td><td>FastAPI service, LLM adapter and prompts, grounding verifier, evaluation harness</td></tr>
+    <tr><td><span class="placeholder">[Member 3]</span></td><td>Frontend engineer</td><td>Next.js workspace, traceability highlighting, editor, export, accessibility</td></tr>
+    <tr><td><span class="placeholder">[Member 4]</span></td><td>Quality &amp; DevOps</td><td>Rule engine tests, end-to-end tests, CI/CD, deployment, security review</td></tr>
+  </table>
+  <p class="small muted">All members take part in usability testing and code review. Every member will keep their own commits in the shared repository so that individual contributions can be verified, as the rules require.</p>
+</section>
+
+<!-- ============ 14. RISKS & IMPACT ============ -->
+<section>
+  <h2><span class="num">14</span>Risks, Expected Impact and Disclosures</h2>
+  <h3>14.1 Key risks and mitigations</h3>
+  <table>
+    <tr><th style="width:30%">Risk</th><th class="c" style="width:12%">Likelihood</th><th>Mitigation</th></tr>
+    <tr><td>LLM invents or paraphrases quotes</td><td class="c">Medium</td><td>Grounding verifier downgrades any unverifiable item. Prompts require verbatim spans.</td></tr>
+    <tr><td>AI service outage or rate limit</td><td class="c">Low</td><td>Rule-only fallback mode, clear user messaging, retry with backoff.</td></tr>
+    <tr><td>Too many questions overwhelm users</td><td class="c">Medium</td><td>Impact ranking, cap of seven, and secondary questions collapsed by default.</td></tr>
+    <tr><td>Requests outside supported project types</td><td class="c">Medium</td><td>A generic decision map is used, and the user is told that coverage may be partial.</td></tr>
+    <tr><td>Scope expansion during the build</td><td class="c">Medium</td><td>Strict out-of-scope list (§7.3). Every phase ends deployable.</td></tr>
+  </table>
+
+  <h3>14.2 Expected impact</h3>
+  <ul>
+    <li><strong>For users:</strong> a clarifying reply in minutes instead of an hour, fewer unpaid revision rounds, and more accurate quotations. These outcomes will be validated in our Round 2 user testing.</li>
+    <li><strong>For clients:</strong> a short, considered set of questions that makes the engagement feel professional from the first exchange.</li>
+    <li><strong>For the wider field:</strong> a working demonstration that AI can assist with high-stakes interpretation <em>without</em> fabricating, by treating evidence as a hard constraint rather than a stylistic preference.</li>
+  </ul>
+
+  <h3>14.3 Future roadmap (beyond the event)</h3>
+  <p>Browser extension for one-click review from Gmail or WhatsApp Web · multilingual requests · team workspaces with shared decision maps · export to proposal and contract templates · learning from the user's accepted edits to refine the decision maps.</p>
+
+  <h3>14.4 Disclosures</h3>
+  <p class="small">No product code, templates or boilerplate have been created before the build window. This planning document was drafted with the assistance of an AI writing tool and then reviewed by the team. Any AI-generated code, third-party libraries and external services used during the build will be listed in the Round 2 submission, in line with the event's submission-integrity requirements.</p>
+</section>
+
+<section class="flow">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Project Management Institute (2014). <em>Requirements Management: A Core Competency for Project and Program Success</em>. Pulse of the Profession® in-depth report. pmi.org/learning/thought-leadership/pulse/core-competency-project-program-success</li>
+    <li>Project Management Institute (2018). <em>Pulse of the Profession 2018: Success in Disruptive Times</em>. Newtown Square, PA: PMI.</li>
+    <li>Stecklein, J. M., Dabney, J., Dick, B., Haskins, B., Lovell, R., &amp; Moroney, G. (2004). <em>Error Cost Escalation Through the Project Life Cycle</em>. NASA Johnson Space Center, NTRS 20100036670.</li>
+    <li>Upwork (2023). <em>Freelance Forward 2023</em>. Survey of 3,000 U.S. working adults, Oct–Nov 2023. upwork.com/research/freelance-forward-2023</li>
+    <li>Upwork Resources (n.d.). <em>Scope Creep: Why It Happens and How To Prevent It</em>. upwork.com/resources/how-to-avoid-scope-creep</li>
+  </ol>
+</section>
+
+</body>
+</html>
